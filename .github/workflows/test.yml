@@ -1,0 +1,16 @@
+name: KR2 integration
+on:
+  push:
+    branches: [kr2/variant-1]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test stack on disposable Ubuntu
+        run: bash scripts/ci.sh
