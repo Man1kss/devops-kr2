@@ -36,7 +36,7 @@ for i in 1 2 3; do curl -fsS "$base/" | tee "$RUNNER_TEMP/result"; grep -q "hits
 docker compose top
 for s in app redis; do
     id=$(docker compose ps -q "$s")
-    uid=$(docker top "$id" -eo uid | awk 'NR==2 {print $1}')
+    uid=$(docker top "$id" -eo pid,uid | awk 'NR==2 {print $2}')
     echo "$s uid=$uid"
     [[ -n "$uid" && "$uid" != 0 ]]
 done
